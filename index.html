@@ -350,18 +350,18 @@
         <div class="contact-wrapper">
           <div class="contact-form">
             <h3>Request a free quote</h3>
-            <form id="contactForm" onsubmit="event.preventDefault(); showSuccessMessage();">
+            <form id="contactForm" name="contact"method="POST" data-netlify="true">
               <div class="form-group">
                 <label for="name" class="sr-only">Full Name</label>
-                <input type="text" id="name" placeholder="Your full name" required>
+                <input type="text" id="name" name="name" placeholder="Your full name" required>
               </div>
               <div class="form-group">
                 <label for="email" class="sr-only">Email Address</label>
-                <input type="email" id="email" placeholder="Email address" required>
+                <input type="email" id="email" name="email" placeholder="Email address" required>
               </div>
               <div class="form-group">
                 <label for="service" class="sr-only">Select Service</label>
-                <select id="service" required>
+                <select id="service" name="service" required>
                   <option value="" disabled selected>Which service do you need?</option>                  
                   <option value="web">Web Development</option>
                   <option value="net">Networking & Infrastructure</option>
@@ -374,7 +374,7 @@
               </div>
               <div class="form-group">
                 <label for="message" class="sr-only">Project Details</label>
-                <textarea id="message" placeholder="Briefly describe your project or IT challenge..."></textarea>
+                <textarea id="message" name="message" placeholder="Briefly describe your project or IT challenge..."></textarea>
               </div>
               <button type="submit" class="btn btn-submit">
                   <span>Send Request</span>
@@ -397,14 +397,14 @@
               <div class="icon-box"><i class="fas fa-phone-alt"></i></div>
               <div>
                  <p class="label">Call Us</p>
-                 <a href="tel:+254748816048" class="value">+254 748 816 048</a>
+                 <a href="tel:+254795064874" class="value">+254 795 064 874</a>
               </div>             
             </div>
             <div class="info-item">
               <div class="icon-box"><i class="fas fa-envelope"></i></div>
               <div>
                  <p class="label">Email Support</p>
-                 <a href="mailto:info@kelvinettech.co.ke" class="value">info@kelvinettech.co.ke</a>
+                 <a href="mailto:kelvinettech@gmail.com" class="value">kelvinettech@gmail.com</a>
               </div>            
             </div>
             
@@ -496,7 +496,7 @@
             <div class="tech-tags">
               <span>React</span><span>JavaScript</span><span>Vue.js</span><span>Next.js</span><span>WordPress</span>
               <span>Shopify</span><span>Node.js</span><span>PHP</span><span>MySQL</span><span>Firebase</span>
-              <span>MongoDB</span><span>AWS</span><span>M-Pesa API</span>
+              <span>MariaDB</span><span>AWS</span><span>M-Pesa API</span>
             </div>
           </div>
           <div class="detail-cta-box">
@@ -1078,7 +1078,7 @@
       </div>
       <div class="footer-bottom">
         <p>&copy; <span id="year"></span> Kelvinet Technologies. All rights reserved.</p>
-        <p class="small-text">Built by Kelvin ♥️. Powered by Purpose.</p>
+        <p class="small-text">Built with ♥️ by Kelvin. Powered by Purpose.</p>
       </div>
     </div>
   </footer>

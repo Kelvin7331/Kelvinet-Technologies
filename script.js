@@ -45,11 +45,11 @@
     });
   }
   
-  // ========== FOOTER YEAR ==========
+  // ====== DYNAMIC FOOTER YEAR ==========
   const yearSpan = document.getElementById('year');
   if (yearSpan) yearSpan.textContent = new Date().getFullYear();
   
-  // ========== SERVICE DETAIL PAGES LOGIC ==========
+  // SERVICE DETAIL PAGES LOGIC 
   const mainContent = document.getElementById('mainContent');
   const serviceDetails = document.querySelectorAll('.service-detail');
   const learnMoreBtns = document.querySelectorAll('.learn-more-btn, .service-footer-link');
@@ -137,18 +137,38 @@
   checkHash();
   window.addEventListener('popstate', checkHash);
   
-  // ========== CONTACT FORM SUCCESS MESSAGE ==========
-  window.showSuccessMessage = function() {
-    const successDiv = document.getElementById('form-success');
-    if (successDiv) {
-      successDiv.style.display = 'block';
-      setTimeout(() => {
-        successDiv.style.display = 'none';
-      }, 4000);
-    }
+  // ====== CONTACT FORM WITH NETLIFY ========
+  document.addEventListener('DOMContentLoaded', () => {
     const contactForm = document.getElementById('contactForm');
-    if (contactForm) contactForm.reset();
-  };
+    const successDiv = document.getElementById('form-success');
+    
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        const formData = new FormData(contactForm);
+        
+        fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(formData).toString()
+        })
+        .then(() => {
+          if (successDiv) {
+            successDiv.style.display = 'block';
+            setTimeout(() => { 
+              successDiv.style.display = 'none'; 
+            }, 4000);
+          }
+          contactForm.reset();
+        })
+        .catch((error) => {
+          alert('Error submitting form. Please try again.');
+          console.error(error);
+        });
+      });
+    }
+  });
 })();
 
 // ========== TESTIMONIALS SLIDER ==========
