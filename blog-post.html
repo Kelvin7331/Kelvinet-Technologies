@@ -3,10 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Article | Kelvinet Technologies</title>
-  <meta name="description" content="Read expert IT insights, tech guides, and industry news from Kelvinet Technologies.">
+  <title>Blog Article | Kelvinet Technologies</title>
+  <meta name="description" content="Expert IT insights, tech guides, and industry news from the Kelvinet Technologies team.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://kelvinettech.com/blog-post.html">
+
+  <!--
+    Static defaults. Browsers and Google (which runs JavaScript) get the
+    per-article values written in by renderPost() below. Social scrapers
+    such as WhatsApp, Facebook and LinkedIn do NOT run JavaScript, so a
+    shared link shows THESE defaults. For article-specific share previews,
+    each post needs its own static HTML page (see the review notes).
+  -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kelvinet Technologies">
+  <meta property="og:url" content="https://kelvinettech.com/blog.html">
+  <meta property="og:title" content="Blog & Insights | Kelvinet Technologies">
+  <meta property="og:description" content="Expert IT tips, tech guides, and industry news from the Kelvinet Technologies team.">
+  <meta property="og:image" content="https://kelvinettech.com/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog & Insights | Kelvinet Technologies">
+  <meta name="twitter:description" content="Expert IT tips, tech guides, and industry news from the Kelvinet Technologies team.">
+  <meta name="twitter:image" content="https://kelvinettech.com/assets/og-image.jpg">
+  <link rel="canonical" href="https://kelvinettech.com/blog.html">
+
   <link rel="icon" type="image/x-icon" href="img/favicon.ico">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,53 +33,88 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="blog.css">
+
   <style>
-    /* Additional styles for single post page */
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
     .single-post-main {
-      padding: 3rem 0 5rem;
+      padding: 3rem 0 4rem;
       background: white;
     }
+
+    /* ---------- Breadcrumb ---------- */
+    .post-breadcrumb {
+      max-width: 800px;
+      margin: 0 auto 1.2rem;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .post-breadcrumb ol {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+    }
+    .post-breadcrumb li + li::before {
+      content: "/";
+      margin-right: 0.4rem;
+      color: #cbd5e1;
+    }
+    .post-breadcrumb a {
+      color: var(--secondary);
+      text-decoration: none;
+    }
+    .post-breadcrumb a:hover { text-decoration: underline; }
+    .post-breadcrumb [aria-current="page"] {
+      color: #475569;
+      max-width: 34ch;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ---------- Article card ---------- */
     .single-post {
       max-width: 800px;
       margin: 0 auto;
       background: white;
       border-radius: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.05);
       overflow: hidden;
-      box-shadow: 0 4px 30px rgba(0,0,0,0.05);
+      border: 1px solid var(--border-light);
     }
     .post-featured-img {
+      display: block;
       width: 100%;
       max-height: 400px;
-      aspect-ratio: 16/9;
-      display: block;
+      aspect-ratio: 16 / 9;
       object-fit: cover;
-      animation: imgFadeIn 0.8s ease-out;
-    }
-
-    @keyframes imgFadeIn {
-      from { opacity: 0; transform: scale(1.02); }
-      to { opacity: 1; transform: scale(1); }
     }
     .post-header {
-      padding: 2rem 2rem 0 2rem;
+      padding: 2rem 2rem 0;
     }
     .post-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
       align-items: center;
-      margin: 1rem 0 1rem 0;
+      gap: 1rem;
+      margin-bottom: 1rem;
       font-size: 0.85rem;
+      color: #64748b;
     }
-    .post-meta .post-cat {
-      background: rgba(31,163,214,0.1);
-      color: var(--secondary);
-      padding: 4px 10px;
-      border-radius: 30px;
-      font-weight: 700;
+    /* Colour comes from the .cat-* classes in blog.css so each category keeps
+       the same colour it has on the listing page. */
+    .post-meta a.post-cat {
+      text-decoration: none;
+      transition: filter 0.2s;
     }
+    .post-meta a.post-cat:hover { filter: brightness(0.92); }
     .post-meta .post-date i,
-    .post-meta .post-author i {
+    .post-meta .post-read i {
       margin-right: 4px;
       color: var(--secondary);
     }
@@ -74,6 +128,7 @@
       height: 32px;
       border-radius: 50%;
       border: 1.5px solid var(--secondary);
+      object-fit: cover;
     }
     .post-header h1 {
       font-size: clamp(1.8rem, 5vw, 2.5rem);
@@ -82,16 +137,15 @@
       line-height: 1.2;
       margin: 0.5rem 0 1rem;
     }
+
+    /* ---------- Article body ---------- */
     .post-body {
       padding: 0 2rem 2rem 2rem;
       font-size: 1.05rem;
       line-height: 1.75;
       color: #1e293b;
     }
-    .post-body strong {
-      color: var(--primary);
-      font-weight: 700;
-    }
+    .post-body strong { color: var(--primary); font-weight: 700; }
     .post-body h2 {
       font-size: 1.6rem;
       font-weight: 700;
@@ -99,6 +153,7 @@
       color: var(--primary);
       border-left: 4px solid var(--secondary);
       padding-left: 0.8rem;
+      scroll-margin-top: 90px; /* keeps headings clear of the sticky header on TOC jumps */
     }
     .post-body h3 {
       font-size: 1.3rem;
@@ -106,20 +161,15 @@
       margin: 1.5rem 0 0.8rem;
       color: var(--primary);
     }
-    .post-body p {
-      margin-bottom: 1.2rem;
-    }
-    .post-body ul, .post-body ol {
-      margin: 1rem 0 1rem 1.8rem;
-    }
-    .post-body li {
-      margin-bottom: 0.5rem;
-    }
+    .post-body p { margin-bottom: 1.2rem; }
+    .post-body ul, .post-body ol { margin: 1rem 0 1rem 1.8rem; }
+    .post-body li { margin-bottom: 0.5rem; }
     .post-body img {
       max-width: 100%;
       border-radius: 12px;
       margin: 1.5rem 0;
     }
+    .post-body a { color: var(--secondary); }
     .post-body .highlight-box {
       background: #f0f9ff;
       border-left: 4px solid var(--secondary);
@@ -127,16 +177,88 @@
       border-radius: 12px;
       margin: 1.5rem 0;
     }
-    .post-body .checklist {
-      list-style: none;
-      padding-left: 0;
-    }
+    .post-body .checklist { list-style: none; padding-left: 0; margin-left: 0; }
     .post-body .checklist li::before {
       content: "✓ ";
       color: var(--secondary);
       font-weight: bold;
       margin-right: 0.5rem;
     }
+
+    /* Inline code + code blocks */
+    .post-body code {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, Menlo, monospace;
+      font-size: 0.88em;
+      background: #eef2f7;
+      color: #c2410c;
+      padding: 0.15em 0.4em;
+      border-radius: 6px;
+      overflow-wrap: anywhere;
+    }
+    .post-body pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1.1rem 1.3rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      margin: 1.5rem 0;
+      line-height: 1.6;
+      font-size: 0.9rem;
+      border: 1px solid #1e293b;
+    }
+    .post-body pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+      border-radius: 0;
+      overflow-wrap: normal;
+    }
+
+    /* Table of contents (a native <details>, so it works without JavaScript) */
+    .post-toc {
+      background: var(--gray-bg);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 1rem 1.3rem;
+      margin: 0 0 1.8rem;
+    }
+    .post-toc summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .post-toc summary::-webkit-details-marker { display: none; }
+    .post-toc summary i { color: var(--secondary); }
+    .post-toc summary::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      margin-left: auto;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      transition: transform 0.2s;
+    }
+    .post-toc[open] summary::after { transform: rotate(180deg); }
+    .post-toc ul { list-style: none; margin: 0.8rem 0 0; padding: 0; }
+    .post-toc li { margin: 0; }
+    .post-toc a {
+      display: block;
+      padding: 0.35rem 0.6rem;
+      border-radius: 8px;
+      color: #334155;
+      text-decoration: none;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+    .post-toc a:hover { background: rgba(31,163,214,0.08); color: var(--secondary); }
+
+    /* ---------- Footer / share ---------- */
     .post-footer {
       padding: 1.5rem 2rem 2rem;
       border-top: 1px solid var(--border-light);
@@ -146,7 +268,7 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
-    .btn-outline {
+    .post-footer .btn-outline {
       background: transparent;
       border: 2px solid var(--secondary);
       color: var(--secondary);
@@ -159,24 +281,55 @@
       gap: 8px;
       text-decoration: none;
     }
-    .btn-outline:hover {
-      background: var(--secondary);
-      color: white;
-    }
-    .share-links {
-      display: flex;
-      gap: 0.8rem;
-    }
-    .share-links a {
+    .post-footer .btn-outline:hover { background: var(--secondary); color: white; }
+    .share-wrap { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
+    .share-label { font-size: 0.85rem; font-weight: 600; color: #64748b; }
+    .share-links { display: flex; align-items: center; gap: 0.8rem; }
+    .share-links a,
+    .share-links button {
       color: #94a3b8;
       font-size: 1.25rem;
       transition: all 0.3s ease;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      line-height: 1;
     }
     .share-links a.share-wa:hover { color: #25d366; transform: translateY(-2px); }
     .share-links a.share-fb:hover { color: #1877f2; transform: translateY(-2px); }
     .share-links a.share-tw:hover { color: #000; transform: translateY(-2px); }
     .share-links a.share-li:hover { color: #0a66c2; transform: translateY(-2px); }
-    .share-links a.share-em:hover { color: var(--secondary); transform: translateY(-2px); }
+    .share-links a.share-em:hover,
+    .share-links button.share-copy:hover { color: var(--secondary); transform: translateY(-2px); }
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: #16a34a;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .copy-feedback.show { opacity: 1; }
+
+    /* ---------- Related articles ---------- */
+    .related-posts {
+      padding: 3.5rem 0 4rem;
+      background: white;
+      border-top: 1px solid var(--border-light);
+    }
+    .related-posts h2 {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .related-posts .related-sub {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 2rem;
+    }
+    .related-posts .blog-grid { max-width: 1100px; margin: 0 auto; }
 
     .error-404 {
       text-align: center;
@@ -184,26 +337,12 @@
       background: var(--gray-bg);
       border-radius: 24px;
     }
-    .error-404 h2 {
-      font-size: 2rem;
-      margin-bottom: 1rem;
-    }
-    .loading-spinner {
-      text-align: center;
-      padding: 4rem;
-      font-size: 1.2rem;
-      color: var(--secondary);
-    }
+    .error-404 h2 { font-size: 2rem; margin-bottom: 1rem; }
+
     @media (max-width: 768px) {
       .post-header, .post-body, .post-footer { padding-left: 1.2rem; padding-right: 1.2rem; }
-    }
-    @media (max-width: 768px) {
-      .share-links {
-        gap: 1.2rem;
-      }
-      .share-links a {
-        font-size: 1.4rem;
-      }
+      .share-links { gap: 1.2rem; }
+      .share-links a, .share-links button { font-size: 1.4rem; }
     }
   </style>
 </head>
@@ -214,7 +353,7 @@
       <div class="logo">
         <a href="index.html">
           <img src="img/logo.jpg" alt="Kelvinet Technologies Logo" class="logo-img">
-          <h1>Kelvinet<span class="logo-suffix"> Technologies</span></h1>
+          <div class="logo-text">Kelvinet<span class="logo-suffix"> Technologies</span></div>
         </a>
       </div>
       <button class="toggle-btn" id="toggleBtn" aria-label="Toggle navigation">
@@ -234,11 +373,25 @@
 
   <main class="single-post-main">
     <div class="container">
+      <nav class="post-breadcrumb" id="postBreadcrumb" aria-label="Breadcrumb"></nav>
       <article class="single-post" id="postContainer">
-        <div class="loading-spinner"><i class="fas fa-spinner fa-pulse"></i> Loading article...</div>
+        <noscript>
+          <div class="error-404">
+            <h2>JavaScript is required</h2>
+            <p>This article loads dynamically. Please enable JavaScript, or <a href="blog.html">return to the blog</a>.</p>
+          </div>
+        </noscript>
       </article>
     </div>
   </main>
+
+  <section class="related-posts" id="relatedPosts" aria-labelledby="relatedHeading" hidden>
+    <div class="container">
+      <h2 id="relatedHeading">Keep Reading</h2>
+      <p class="related-sub">More practical guides from the Kelvinet team.</p>
+      <div class="blog-grid" id="relatedGrid"></div>
+    </div>
+  </section>
 
   <button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
 
@@ -249,11 +402,11 @@
           <h3>KELVINET TECHNOLOGIES<sup>&#174;</sup></h3>
           <p class="slogan">"Deciphering Complexity, Creating Simplicity."</p>
           <div class="footer-links">
-            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-            <a href="https://x.com" class="twitter" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/" class="github" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://x.com" class="twitter" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" class="github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
         <div class="footer-col">
@@ -269,11 +422,11 @@
         <div class="footer-col">
           <h4>Blog Topics</h4>
           <ul>
-            <li><a href="blog.html">Networking</a></li>
-            <li><a href="blog.html">Cybersecurity</a></li>
-            <li><a href="blog.html">Web Development</a></li>
-            <li><a href="blog.html">Digital Marketing</a></li>
-            <li><a href="blog.html">IT Tips & Tricks</a></li>
+            <li><a href="blog.html?category=networking">Networking</a></li>
+            <li><a href="blog.html?category=security">Cybersecurity</a></li>
+            <li><a href="blog.html?category=webdev">Web Development</a></li>
+            <li><a href="blog.html?category=marketing">Digital Marketing</a></li>
+            <li><a href="blog.html?category=tips">IT Tips &amp; Tricks</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -282,7 +435,7 @@
           <form class="newsletter-form" id="footerNewsletterForm">
             <div class="newsletter-group">
               <input type="email" id="nlEmail" placeholder="Your email address..." required aria-label="Email">
-              <button type="submit" class="btn-newsletter"><i class="fas fa-paper-plane"></i></button>
+              <button type="submit" class="btn-newsletter" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
             </div>
             <div id="footer-nl-success" class="newsletter-success"><i class="fas fa-check-circle"></i> You're subscribed! Welcome to Kelvinet Community.</div>
             <p class="footer-note"><i class="fas fa-lock" style="color: green;"></i> Your data is safe. Read our <a href="privacy.html">Privacy Policy</a></p>
@@ -729,7 +882,7 @@
 
         <h2>Step 2: Test in Sandbox</h2>
         <p>Safaricom provides a test environment with pre-defined test credentials. Use the following test phone numbers (from official docs): 254708374149 (any amount works). Implement OAuth to obtain an access token:</p>
-        <pre style="background:#f5f5f5; padding:0.8rem; overflow-x:auto;"><code>POST /oauth/v1/generate?grant_type=client_credentials
+        <pre><code>POST /oauth/v1/generate?grant_type=client_credentials
 Authorization: Basic (base64 of consumerKey:consumerSecret)</code></pre>
         <p>Example response includes access_token (valid for 1 hour).</p>
 
@@ -749,7 +902,7 @@ Authorization: Basic (base64 of consumerKey:consumerSecret)</code></pre>
 
         <h2>Step 5: Handle the Callback</h2>
         <p>Safaricom sends a POST request with JSON body. Parse <code>Body.stkCallback.ResultCode</code>. 0 means success. Update your order status accordingly. Example minimal Node.js handler:</p>
-        <pre style="background:#f5f5f5; padding:0.8rem; overflow-x:auto;"><code>app.post('/mpesa-callback', (req, res) => {
+        <pre><code>app.post('/mpesa-callback', (req, res) => {
   const { ResultCode, MerchantRequestID, CheckoutRequestID } = req.body.Body.stkCallback;
   if (ResultCode === 0) {
     // Payment confirmed – fulfill order
@@ -819,7 +972,7 @@ Authorization: Basic (base64 of consumerKey:consumerSecret)</code></pre>
 
         <h2>Step 6: VLAN for Guest Network (Isolation)</h2>
         <p>Create a VLAN interface: <strong>Interfaces → VLAN → Add</strong> (Name: vlan10, VLAN ID: 10, Interface: bridge). Add IP address 192.168.10.1/24 to this VLAN. Create a new DHCP server for it. Then configure a firewall rule to block guest from accessing LAN (but allow internet).</p>
-        <pre style="background:#f5f5f5; padding:0.8rem; overflow-x:auto;"><code>ip firewall filter add chain=forward src-address=192.168.10.0/24 dst-address=192.168.88.0/24 action=drop</code></pre>
+        <pre><code>ip firewall filter add chain=forward src-address=192.168.10.0/24 dst-address=192.168.88.0/24 action=drop</code></pre>
 
         <h2>Step 7: Basic Bandwidth Control (Queues)</h2>
         <p>Prevent one user from hogging the connection. Use Simple Queues: <strong>Queues → Simple Queue → Add</strong>. Set target IP (e.g., 192.168.88.100/32), max-limit (upload=2M, download=8M). For per-IP fairness, use Queue Tree with PCQ (Per Connection Queue).</p>
@@ -947,74 +1100,333 @@ Authorization: Basic (base64 of consumerKey:consumerSecret)</code></pre>
         <p><strong>Implementation plan for your team:</strong> Choose 3 shortcuts each week to practice. By the end of one month, the whole team will be noticeably faster. Kelvinet can provide on‑site training sessions for your staff – we'll customise based on their daily workflows. <a href="index.html#contact">Contact us to schedule a productivity workshop.</a></p>`
       }
     ];
+    // ---------- Constants ----------
+    const SITE_URL = 'https://kelvinettech.com';
+    const DEFAULT_OG_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
-    // Helper to get post by slug
+    // Maps each article's display category to the token used by the .cat-*
+    // colour classes in blog.css AND by the ?category= filter on blog.html.
+    // "Cybersecurity" and "Security" are the same listing category.
+    const CATEGORY_MAP = {
+      'Cybersecurity': 'security',
+      'Security': 'security',
+      'Networking': 'networking',
+      'Web Dev': 'webdev',
+      'Marketing': 'marketing',
+      'IT Tips': 'tips'
+    };
+    const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
+
+    // ---------- Small helpers ----------
+    function categoryKey(category) { return CATEGORY_MAP[category] || null; }
+    function categoryClass(category) { const k = categoryKey(category); return k ? `cat-${k}` : ''; }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
+    }
+
+    // <template> content is inert: nothing runs or loads while we inspect it.
+    function htmlToTemplate(html) {
+      const tpl = document.createElement('template');
+      tpl.innerHTML = html;
+      return tpl;
+    }
+
+    function wordCount(html) {
+      const text = htmlToTemplate(html).content.textContent.trim();
+      return text ? text.split(/\s+/).length : 0;
+    }
+
+    function readingTime(html) {
+      return Math.max(1, Math.round(wordCount(html) / 200)); // ~200 words per minute
+    }
+
+    // First paragraph of the article, trimmed to a clean word boundary.
+    function excerptFrom(html, maxLength = 155) {
+      const content = htmlToTemplate(html).content;
+      const para = content.querySelector('p');
+      const text = (para ? para.textContent : content.textContent).replace(/\s+/g, ' ').trim();
+      if (text.length <= maxLength) return text;
+      const cut = text.slice(0, maxLength);
+      const lastSpace = cut.lastIndexOf(' ');
+      return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:!?\-–—]+$/, '') + '…';
+    }
+
+    // "April 10, 2026" -> "2026-04-10". Parsed by hand on purpose: new Date()
+    // would read it as local midnight, and toISOString() would then shift the
+    // day back by one for anyone ahead of UTC (Kenya is UTC+3).
+    function toIsoDate(dateStr) {
+      const m = /^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/.exec(String(dateStr).trim());
+      if (!m) return null;
+      const month = MONTHS.indexOf(m[1].toLowerCase());
+      if (month === -1) return null;
+      return `${m[3]}-${String(month + 1).padStart(2, '0')}-${String(parseInt(m[2], 10)).padStart(2, '0')}`;
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    // ---------- SEO ----------
+    function setMeta(selector, value) {
+      document.querySelector(selector)?.setAttribute('content', value);
+    }
+
+    function updateSeo({ pageTitle, shareTitle, description, canonicalUrl, imageUrl }) {
+      document.title = pageTitle;
+      setMeta('meta[name="description"]', description);
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+      setMeta('meta[property="og:type"]', 'article');
+      setMeta('meta[property="og:url"]', canonicalUrl);
+      setMeta('meta[property="og:title"]', shareTitle);
+      setMeta('meta[property="og:description"]', description);
+      setMeta('meta[property="og:image"]', imageUrl);
+      setMeta('meta[name="twitter:title"]', shareTitle);
+      setMeta('meta[name="twitter:description"]', description);
+      setMeta('meta[name="twitter:image"]', imageUrl);
+    }
+
+    function injectJsonLd(data) {
+      document.getElementById('jsonLd')?.remove();
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.id = 'jsonLd';
+      script.textContent = JSON.stringify(data);
+      document.head.appendChild(script);
+    }
+
+    // ---------- Data access ----------
     function getPostBySlug(slug) {
       return postsData.find(post => post.slug === slug);
     }
 
-    // Render the post based on URL param
-    function renderPost() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const slug = urlParams.get('slug');
-      const post = getPostBySlug(slug);
-      const container = document.getElementById('postContainer');
+    // Same-category articles first, then the rest. The list is walked from the
+    // current article onwards so different posts surface different suggestions.
+    function getRelatedPosts(current, count = 3) {
+      const idx = postsData.findIndex(p => p.slug === current.slug);
+      const total = postsData.length;
+      const ordered = [];
+      for (let i = 1; i < total; i++) ordered.push(postsData[(idx + i) % total]);
+      const key = categoryKey(current.category);
+      const sameCategory = ordered.filter(p => key && categoryKey(p.category) === key);
+      const rest = ordered.filter(p => !sameCategory.includes(p));
+      return [...sameCategory, ...rest].slice(0, count);
+    }
 
-      if (!post) {
-        container.innerHTML = `
-          <div class="error-404">
-            <i class="fas fa-newspaper" style="font-size: 3rem; color: var(--secondary); margin-bottom: 1rem; display: inline-block;"></i>
-            <h2>Article Not Found</h2>
-            <p>Sorry, the article you're looking for doesn't exist or has been moved.</p>
-            <a href="blog.html" class="btn btn-primary" style="margin-top: 1rem;">← Back to Blog</a>
-          </div>
-        `;
-        return;
+    // ---------- Rendering ----------
+    // Gives every <h2> an id and prepends a table of contents when there are 3+.
+    function buildArticleBody(content) {
+      const tpl = htmlToTemplate(content);
+      // Any link an author opens in a new tab must not get access to this page.
+      tpl.content.querySelectorAll('a[target="_blank"]').forEach(a => a.setAttribute('rel', 'noopener noreferrer'));
+
+      const headings = [...tpl.content.querySelectorAll('h2')];
+      const used = new Set();
+      headings.forEach((h, i) => {
+        let id = 'sec-' + (slugify(h.textContent) || (i + 1));
+        while (used.has(id)) id += `-${i + 1}`;
+        used.add(id);
+        h.id = id;
+      });
+
+      const holder = document.createElement('div');
+      holder.appendChild(tpl.content);
+
+      let toc = '';
+      if (headings.length >= 3) {
+        toc = `
+          <details class="post-toc" open>
+            <summary><i class="fas fa-list-ul"></i> In this article</summary>
+            <ul>${headings.map(h => `<li><a href="#${h.id}">${escapeHtml(h.textContent.trim())}</a></li>`).join('')}</ul>
+          </details>`;
       }
+      return toc + holder.innerHTML;
+    }
 
-      // Build share links
-      const shareUrl = encodeURIComponent(window.location.href);
-      const shareText = encodeURIComponent(post.title);
-      const facebookUrl = `https://facebook.com{shareUrl}`;
-      const whatsappUrl = `https://whatsapp.com.com{shareText}%20${shareUrl}`;
-
-      container.innerHTML = `
-        <div class="post-header">
-          <img src="${post.image}" alt="${post.title}" class="post-featured-img">
-          <div class="post-meta">
-            <span class="post-cat">${post.category}</span>
-            <span class="post-date"><i class="fas fa-calendar-alt"></i> ${post.date}</span>
-            <div class="post-author">
-              <img src="${post.authorImg}" class="author-avatar-sm" style="width:32px;height:32px;">
-              <span>${post.author}</span>
+    function buildRelatedCard(p) {
+      const url = `blog-post.html?slug=${encodeURIComponent(p.slug)}`;
+      return `
+        <article class="blog-card">
+          <a href="${url}" class="blog-card-img-wrap">
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" loading="lazy">
+            <span class="blog-card-cat ${categoryClass(p.category)}">${escapeHtml(p.category)}</span>
+          </a>
+          <div class="blog-card-body">
+            <div class="blog-card-meta">
+              <span><i class="fas fa-calendar-alt"></i> ${escapeHtml(p.date)}</span>
+              <span><i class="fas fa-clock"></i> ${readingTime(p.content)} min read</span>
+            </div>
+            <h3><a href="${url}">${escapeHtml(p.title)}</a></h3>
+            <p>${escapeHtml(excerptFrom(p.content, 120))}</p>
+            <div class="blog-card-footer">
+              <div class="author-mini">
+                <img src="${escapeHtml(p.authorImg)}" alt="" class="author-avatar-sm">
+                <span>${escapeHtml(p.author)}</span>
+              </div>
+              <a href="${url}" class="read-more-link">Read more <i class="fas fa-chevron-right"></i></a>
             </div>
           </div>
-          <h1>${post.title}</h1>
-        </div>
-        <div class="post-body">
-          ${post.content}
-        </div>
-        <div class="post-footer">
-          <a href="blog.html" class="btn-outline"><i class="fas fa-arrow-left"></i> All Articles</a>
-          <div class="share-links">
-            <a href="${whatsappUrl}" target="_blank" rel="noopener" aria-label="Share on WhatsApp" class="share-wa">
-              <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="${facebookUrl}" target="_blank" rel="noopener" aria-label="Share on Facebook" class="share-fb">
-              <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}" target="_blank" rel="noopener" aria-label="Share on Twitter" class="share-tw">
-              <i class="fa-brands fa-x-twitter"></i>
-            </a>
-            <a href="https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}" target="_blank" rel="noopener" aria-label="Share on LinkedIn" class="share-li">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="mailto:?subject=${shareText}&body=${shareUrl}" aria-label="Share via Email" class="share-em">
-              <i class="fas fa-envelope"></i>
-            </a>
+        </article>`;
+    }
+
+    function renderRelated(post) {
+      const section = document.getElementById('relatedPosts');
+      const grid = document.getElementById('relatedGrid');
+      const related = getRelatedPosts(post);
+      if (!section || !grid || related.length === 0) return;
+      grid.innerHTML = related.map(buildRelatedCard).join('');
+      section.hidden = false;
+    }
+
+    function render404(container, breadcrumb) {
+      breadcrumb.innerHTML = '';
+      document.title = 'Article Not Found | Kelvinet Technologies';
+      setMeta('meta[name="robots"]', 'noindex, follow'); // keep dead links out of search results
+      container.innerHTML = `
+        <div class="error-404">
+          <h2>Article Not Found</h2>
+          <p>The article you're looking for doesn't exist or has been moved.</p>
+          <a href="blog.html" class="btn btn-primary">Back to Blog</a>
+        </div>`;
+    }
+
+    function renderPost() {
+      const container = document.getElementById('postContainer');
+      const breadcrumb = document.getElementById('postBreadcrumb');
+      const slug = new URLSearchParams(window.location.search).get('slug');
+      const post = getPostBySlug(slug);
+
+      if (!post) { render404(container, breadcrumb); return; }
+
+      const catKey = categoryKey(post.category);
+      const catUrl = catKey ? `blog.html?category=${catKey}` : 'blog.html';
+      const iso = toIsoDate(post.date);
+      const minutes = readingTime(post.content);
+      const description = excerptFrom(post.content, 155);
+
+      // Share links always use the public canonical address (not whatever
+      // host the page happens to be open on, e.g. localhost during testing).
+      const canonicalUrl = `${SITE_URL}/blog-post.html?slug=${encodeURIComponent(post.slug)}`;
+      const shareUrl = encodeURIComponent(canonicalUrl);
+      const shareText = encodeURIComponent(post.title);
+      const twitterUrl  = `https://twitter.com/intent/tweet?url=${shareUrl}&text=${shareText}`;
+      const linkedinUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`;
+      const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`;
+      const whatsappUrl = `https://wa.me/?text=${shareText}%20${shareUrl}`;
+      const emailUrl    = `mailto:?subject=${shareText}&body=${shareText}%0A%0A${shareUrl}`;
+
+      breadcrumb.innerHTML = `
+        <ol>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="${catUrl}">${escapeHtml(post.category)}</a></li>
+          <li aria-current="page">${escapeHtml(post.title)}</li>
+        </ol>`;
+
+      container.innerHTML = `
+        <img src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title)}" class="post-featured-img" width="800" height="450" fetchpriority="high" decoding="async">
+        <div class="post-header">
+          <div class="post-meta">
+            <a href="${catUrl}" class="post-cat ${categoryClass(post.category)}"><i class="fas fa-tag"></i> ${escapeHtml(post.category)}</a>
+            <span class="post-date"><i class="fas fa-calendar-alt"></i> <time${iso ? ` datetime="${iso}"` : ''}>${escapeHtml(post.date)}</time></span>
+            <span class="post-read"><i class="fas fa-clock"></i> ${minutes} min read</span>
+            <span class="post-author"><img src="${escapeHtml(post.authorImg)}" alt="" width="32" height="32"> ${escapeHtml(post.author)}</span>
           </div>
+          <h1>${escapeHtml(post.title)}</h1>
         </div>
-      `;
+        <div class="post-body" id="postBody">${buildArticleBody(post.content)}</div>
+        <div class="post-footer">
+          <a href="blog.html" class="btn btn-outline"><i class="fas fa-arrow-left"></i> All Articles</a>
+          <div class="share-wrap">
+            <span class="share-label">Share</span>
+            <div class="share-links">
+              <a class="share-wa" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+              <a class="share-fb" href="${facebookUrl}" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook"><i class="fab fa-facebook"></i></a>
+              <a class="share-tw" href="${twitterUrl}" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
+              <a class="share-li" href="${linkedinUrl}" target="_blank" rel="noopener noreferrer" aria-label="Share on LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a class="share-em" href="${emailUrl}" aria-label="Share by email"><i class="fas fa-envelope"></i></a>
+              <button type="button" class="share-copy" id="copyLinkBtn" aria-label="Copy link to this article"><i class="fas fa-link"></i></button>
+            </div>
+            <span class="copy-feedback" id="copyFeedback" role="status"></span>
+          </div>
+        </div>`;
+
+      // Code blocks scroll sideways, so make them reachable by keyboard.
+      document.querySelectorAll('#postBody pre').forEach(pre => {
+        pre.setAttribute('tabindex', '0');
+        pre.setAttribute('role', 'region');
+        pre.setAttribute('aria-label', 'Code example');
+      });
+
+      // The table of contents starts collapsed on phones to save space.
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        document.querySelector('.post-toc')?.removeAttribute('open');
+      }
+
+      document.getElementById('copyLinkBtn')?.addEventListener('click', async () => {
+        const feedback = document.getElementById('copyFeedback');
+        let ok = false;
+        try { await navigator.clipboard.writeText(canonicalUrl); ok = true; }
+        catch (e) { ok = legacyCopy(canonicalUrl); }
+        feedback.textContent = ok ? 'Link copied!' : 'Could not copy. Please copy the address from your browser.';
+        feedback.classList.add('show');
+        setTimeout(() => feedback.classList.remove('show'), 2400);
+      });
+
+      const imageUrl = post.image ? `${SITE_URL}/${post.image.replace(/^\//, '')}` : DEFAULT_OG_IMAGE;
+      updateSeo({
+        pageTitle: `${post.title} | Kelvinet Technologies`,
+        shareTitle: post.title,
+        description,
+        canonicalUrl,
+        imageUrl
+      });
+
+      const blogPosting = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description,
+        image: [imageUrl],
+        articleSection: post.category,
+        wordCount: wordCount(post.content),
+        author: { '@type': 'Person', name: post.author },
+        publisher: {
+          '@type': 'Organization',
+          name: 'Kelvinet Technologies',
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}/img/logo.jpg` }
+        },
+        mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl }
+      };
+      if (iso) { blogPosting.datePublished = iso; blogPosting.dateModified = iso; }
+
+      const breadcrumbList = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/index.html` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog.html` },
+          { '@type': 'ListItem', position: 3, name: post.category, item: `${SITE_URL}/${catUrl}` },
+          { '@type': 'ListItem', position: 4, name: post.title, item: canonicalUrl }
+        ]
+      };
+      injectJsonLd([blogPosting, breadcrumbList]);
+
+      renderRelated(post);
     }
 
     renderPost();

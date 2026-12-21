@@ -27,7 +27,7 @@
       <div class="logo">
         <a href="index.html">
           <img src="img/logo.jpg" alt="Kelvinet Technologies Logo" class="logo-img">
-          <h1>Kelvinet<span class="logo-suffix"> Technologies</span></h1>
+          <div class="logo-text">Kelvinet<span class="logo-suffix"> Technologies</span></div>
         </a>
       </div>
       <button class="toggle-btn" id="toggleBtn" aria-label="Toggle navigation">
@@ -149,7 +149,7 @@
                     <span><i class="fas fa-calendar-alt"></i> May 14, 2026</span>
                     <span><i class="fas fa-clock"></i> 6 min read</span>
                   </div>
-                  <h3><a href="blog-post.html?slug=website-must-haves-2025">Website Must-Haves for Kenyan Businesses in 2026</a></h3>
+                  <h3><a href="blog-post.html?slug=website-must-haves-2026">Website Must-Haves for Kenyan Businesses in 2026</a></h3>
                   <p>Mobile-first design, M-Pesa integration, fast load times, and local SEO — the non-negotiables every Kenyan business website needs to compete online this year.</p>
                   <div class="blog-card-footer">
                     <div class="author-mini">
@@ -332,14 +332,6 @@
 
             </div><!-- end blog-grid -->
 
-            <!-- Pagination -->
-            <div class="blog-pagination" id="blogPagination">
-              <button class="page-btn active">1</button>
-              <button class="page-btn">2</button>
-              <button class="page-btn">3</button>
-              <button class="page-btn page-next">Next <i class="fas fa-chevron-right"></i></button>
-            </div>
-
           </div><!-- end blog-posts-col -->
 
           <!-- ===== SIDEBAR ===== -->
@@ -369,12 +361,12 @@
             <div class="sidebar-widget">
               <h3 class="widget-title">Browse Topics</h3>
               <ul class="widget-categories">
-                <li><a href="#" data-sidebar-filter="all"><i class="fas fa-th"></i> All Topics <span>9</span></a></li>
-                <li><a href="#" data-sidebar-filter="networking"><i class="fas fa-network-wired"></i> Networking <span>2</span></a></li>
-                <li><a href="#" data-sidebar-filter="security"><i class="fas fa-shield-alt"></i> Security <span>2</span></a></li>
-                <li><a href="#" data-sidebar-filter="webdev"><i class="fas fa-code"></i> Web Development <span>2</span></a></li>
-                <li><a href="#" data-sidebar-filter="marketing"><i class="fas fa-bullhorn"></i> Marketing <span>2</span></a></li>
-                <li><a href="#" data-sidebar-filter="tips"><i class="fas fa-lightbulb"></i> IT Tips <span>2</span></a></li>
+                <li><a href="#" data-sidebar-filter="all"><i class="fas fa-th"></i> All Topics <span id="countAll">0</span></a></li>
+                <li><a href="#" data-sidebar-filter="networking"><i class="fas fa-network-wired"></i> Networking <span id="countNetworking">0</span></a></li>
+                <li><a href="#" data-sidebar-filter="security"><i class="fas fa-shield-alt"></i> Security <span id="countSecurity">0</span></a></li>
+                <li><a href="#" data-sidebar-filter="webdev"><i class="fas fa-code"></i> Web Development <span id="countWebdev">0</span></a></li>
+                <li><a href="#" data-sidebar-filter="marketing"><i class="fas fa-bullhorn"></i> Marketing <span id="countMarketing">0</span></a></li>
+                <li><a href="#" data-sidebar-filter="tips"><i class="fas fa-lightbulb"></i> IT Tips <span id="countTips">0</span></a></li>
               </ul>
             </div>
 
@@ -383,7 +375,7 @@
               <h3 class="widget-title">Most Popular</h3>
               <ul class="widget-popular">
                 <li>
-                  <a href="blog-post.html?slug=secure-business-network-2025">
+                  <a href="blog-post.html?slug=secure-business-network-2026">
                     <img src="img/security.png" alt="">
                     <div>
                       <span class="pop-title">How to Secure Your Business Network in 2026</span>
@@ -438,11 +430,11 @@
           <h3>KELVINET TECHNOLOGIES<sup>&#174;</sup></h3>
           <p class="slogan">"Deciphering Complexity, Creating Simplicity."</p>
           <div class="footer-links">
-            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
-            <a href="https://x.com" class="twitter" target="_blank" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <a href="https://github.com/" class="github" target="_blank" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="https://www.facebook.com/profile.php?id=61573355518536" class="facebook" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+            <a href="https://x.com" class="twitter" target="_blank" rel="noopener" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/in/kelvinet-technologies-90707b401" class="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/" class="github" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://www.youtube.com/@KelvinetTechnologies" class="youtube" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
         <div class="footer-col">
@@ -458,11 +450,11 @@
         <div class="footer-col">
           <h4>Blog Topics</h4>
           <ul>
-            <li><a href="blog.html">Networking</a></li>
-            <li><a href="blog.html">Cybersecurity</a></li>
-            <li><a href="blog.html">Web Development</a></li>
-            <li><a href="blog.html">Digital Marketing</a></li>
-            <li><a href="blog.html">IT Tips & Tricks</a></li>
+            <li><a href="blog.html?category=networking">Networking</a></li>
+            <li><a href="blog.html?category=security">Cybersecurity</a></li>
+            <li><a href="blog.html?category=webdev">Web Development</a></li>
+            <li><a href="blog.html?category=marketing">Digital Marketing</a></li>
+            <li><a href="blog.html?category=tips">IT Tips &amp; Tricks</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -471,7 +463,7 @@
           <form class="newsletter-form" id="footerNewsletterForm">
             <div class="newsletter-group">
               <input type="email" id="nlEmail" placeholder="Your email address..." required aria-label="Email">
-              <button type="submit" class="btn-newsletter"><i class="fas fa-paper-plane"></i></button>
+              <button type="submit" class="btn-newsletter" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
             </div>
             <div id="footer-nl-success" class="newsletter-success"><i class="fas fa-check-circle"></i> You're subscribed! Welcome to Kelvinet Community.</div>
             <p class="footer-note"><i class="fas fa-lock" style="color: green;"></i> Your data is safe. Read our <a href="privacy.html">Privacy Policy</a></p>
@@ -537,6 +529,24 @@
     searchInput?.addEventListener('input', filterCards);
     clearBtn?.addEventListener('click', () => { searchInput.value = ''; filterCards(); searchInput.focus(); });
 
+    // ── Sidebar category counts ──
+    // Computed from the actual cards in the DOM instead of hardcoded, so the
+    // numbers can't drift when posts are added, removed or recategorised.
+    // (These count the filterable grid only; the featured post sits outside it.)
+    function updateCategoryCounts() {
+      const counts = { all: cards.length, networking: 0, security: 0, webdev: 0, marketing: 0, tips: 0 };
+      cards.forEach(card => {
+        const cat = card.dataset.category;
+        if (cat in counts) counts[cat]++;
+      });
+      const idMap = { all: 'countAll', networking: 'countNetworking', security: 'countSecurity', webdev: 'countWebdev', marketing: 'countMarketing', tips: 'countTips' };
+      Object.entries(idMap).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = counts[key];
+      });
+    }
+    updateCategoryCounts();
+
     // ── Category filter ──
     document.querySelectorAll('.blog-filter').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -545,6 +555,23 @@
         filterCards();
       });
     });
+
+    // ── Pre-apply a category from the URL (?category=networking) ──
+    // Makes the footer "Blog Topics" links on every page actually filter the
+    // listing. The button is found by comparing values (never by building a
+    // selector from the URL), so a malformed address can't throw an error.
+    (function applyCategoryFromUrl() {
+      const requested = new URLSearchParams(window.location.search).get('category');
+      if (!requested) return;
+      const buttons = Array.from(document.querySelectorAll('.blog-filter'));
+      const targetBtn = buttons.find(btn => btn.dataset.filter === requested);
+      if (!targetBtn) return; // unknown category: quietly stay on "All Topics"
+      buttons.forEach(btn => btn.classList.remove('active'));
+      targetBtn.classList.add('active');
+      filterCards();
+      const bar = document.querySelector('.blog-filter-bar');
+      if (bar) { bar.style.scrollMarginTop = '90px'; bar.scrollIntoView({ block: 'start' }); }
+    })();
 
     // ── Sidebar category links ──
     document.querySelectorAll('[data-sidebar-filter]').forEach(link => {
